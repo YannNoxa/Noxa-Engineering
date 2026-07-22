@@ -1,0 +1,218 @@
+---
+title: "Noxa Shop"
+description: "Plateforme e-commerce moderne construite avec Next.js et une approche orientée produit."
+category: "E-commerce"
+status: "En développement"
+stack:
+  - "Next.js"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "Prisma"
+  - "PostgreSQL"
+featured: true
+order: 3
+publishedAt: "2026-04-19"
+repository: "https://github.com/YannNoxa/Noxa-Shop"
+image: "/images/projects/noxa-shop/cover.png"
+---
+
+## Contexte
+
+Noxa Shop est une plateforme e-commerce moderne développée avec Next.js.
+
+Le projet vise à construire un véritable socle e-commerce évolutif plutôt qu’une simple page présentant quelques produits.
+
+<Callout title="Positionnement du projet">
+  Noxa Shop est conçu comme une application produit complète, avec un catalogue, une authentification, un panier, des commandes et une future intégration de paiement.
+</Callout>
+
+## Objectif
+
+Les objectifs principaux sont :
+
+- construire un catalogue de produits ;
+- organiser les produits par catégories ;
+- créer des fiches produit ;
+- gérer un panier ;
+- préparer la gestion des commandes ;
+- intégrer une authentification ;
+- préparer les paiements en ligne ;
+- construire une administration du catalogue.
+
+## Fonctionnalités
+
+Les fonctionnalités prévues comprennent :
+
+- catalogue de produits ;
+- catégories ;
+- fiches produit ;
+- recherche et filtrage ;
+- panier ;
+- authentification ;
+- commandes ;
+- paiement ;
+- gestion du stock ;
+- espace d’administration.
+
+## Architecture
+
+Noxa Shop utilise Next.js avec l’App Router.
+
+### Interface
+
+Les composants React sont organisés selon leurs responsabilités :
+
+- composants génériques ;
+- composants de layout ;
+- composants du catalogue ;
+- composants du panier ;
+- composants d’administration.
+
+### Backend
+
+Les fonctionnalités serveur sont intégrées à Next.js.
+
+Elles doivent gérer :
+
+- la lecture des produits ;
+- les commandes ;
+- l’authentification ;
+- le panier ;
+- les paiements ;
+- les e-mails transactionnels.
+
+### Base de données
+
+PostgreSQL stocke les produits, catégories, utilisateurs, commandes et éléments de commande.
+
+Prisma fournit un accès typé à la base de données.
+
+## Stack technique
+
+- Next.js ;
+- React ;
+- TypeScript ;
+- Tailwind CSS ;
+- shadcn/ui ;
+- Prisma ;
+- PostgreSQL ;
+- Auth.js ;
+- Stripe ;
+- Resend ;
+- Docker.
+
+## Modèle de données
+
+<DataModel>
+  <DataModelEntity
+    name="Product"
+    description="Produit disponible dans le catalogue."
+    fields={["id", "name", "slug", "description", "price", "stock"]}
+  />
+
+  <DataModelEntity
+    name="Category"
+    description="Catégorie permettant de regrouper les produits."
+    fields={["id", "name", "slug"]}
+  />
+
+  <DataModelEntity
+    name="User"
+    description="Compte d’un client ou d’un administrateur."
+    fields={["id", "email", "name", "role"]}
+  />
+
+  <DataModelEntity
+    name="Cart"
+    description="Panier actif d’un utilisateur."
+    fields={["id", "userId", "createdAt"]}
+  />
+
+  <DataModelEntity
+    name="Order"
+    description="Commande validée par un client."
+    fields={["id", "userId", "status", "total", "createdAt"]}
+  />
+
+  <DataModelEntity
+    name="OrderItem"
+    description="Produit et quantité associés à une commande."
+    fields={["id", "orderId", "productId", "quantity", "price"]}
+  />
+</DataModel>
+
+## Sécurité
+
+La sécurité doit couvrir plusieurs domaines.
+
+### Authentification
+
+Auth.js doit permettre d’identifier les utilisateurs.
+
+### Validation des données
+
+Les données reçues côté serveur doivent être validées avant toute écriture dans la base.
+
+### Administration
+
+Les actions liées au catalogue, aux commandes et au stock doivent être réservées aux administrateurs.
+
+### Paiement
+
+Les montants ne doivent jamais être calculés uniquement côté client.
+
+Le serveur doit recalculer le total d’une commande à partir des prix enregistrés dans la base de données.
+
+### Webhooks
+
+Les événements Stripe devront être vérifiés avant de modifier le statut d’une commande.
+
+## Problèmes rencontrés
+
+### Organisation du projet
+
+Une application e-commerce contient rapidement de nombreux composants et domaines métier.
+
+### Gestion du panier
+
+Le panier doit fonctionner pour les utilisateurs connectés et éventuellement pour les visiteurs.
+
+### Gestion des prix
+
+Le frontend ne doit jamais être considéré comme une source fiable pour le prix final.
+
+### Gestion du stock
+
+Le stock peut changer entre l’ajout au panier et la validation de la commande.
+
+## Solutions apportées
+
+<TechnicalDecision
+  title="Organisation par domaine"
+  problem="Les composants du catalogue, du panier et de l’administration risquaient d’être mélangés."
+  solution="Le projet est structuré par fonctionnalités afin de séparer les responsabilités."
+/>
+
+<TechnicalDecision
+  title="Accès aux données avec Prisma"
+  problem="La gestion manuelle des requêtes SQL aurait augmenté les risques d’erreur et la duplication."
+  solution="Prisma fournit un modèle de données typé et un accès centralisé à PostgreSQL."
+/>
+
+<TechnicalDecision
+  title="Calcul serveur des commandes"
+  problem="Le prix transmis par le frontend pouvait être modifié."
+  solution="Le serveur récupère les prix depuis la base et recalcule le total avant la création du paiement."
+/>
+
+<TechnicalDecision
+  title="Séparation du store et de l’administration"
+  problem="Les fonctionnalités publiques et administratives avaient des besoins très différents."
+  solution="Les routes et composants sont séparés entre l’espace boutique et l’espace d’administration."
+/>
+
+## Valeur apportée
+
+Noxa Shop propose une architecture e-commerce moderne orientée performance, évolutivité et expérience utilisateur.
+
+L'application est conçue pour faciliter la gestion d'un catalogue, des commandes et des comptes utilisateurs tout en offrant une base technique prête à accueillir des fonctionnalités telles que le paiement en ligne, la gestion des stocks ou un back-office d'administration.
