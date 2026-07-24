@@ -1,8 +1,8 @@
-# Noxa Engineering
+# Deayus Engineering
 
 Software Engineering & System Architecture.
 
-Noxa Engineering is a professional developer portfolio focused on software systems, architecture, fullstack applications and technical case studies.
+Deayus Engineering is a professional developer portfolio focused on software systems, architecture, fullstack applications and technical case studies.
 
 ## Stack
 
@@ -16,9 +16,9 @@ Noxa Engineering is a professional developer portfolio focused on software syste
 
 ## Main Projects
 
-- Noxa Bank
-- Noxa ERP
-- Noxa Shop
+- Deayus Bank
+- Deayus ERP
+- Deayus Shop
 
 ## Design Direction
 

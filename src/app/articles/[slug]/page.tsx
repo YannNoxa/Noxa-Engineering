@@ -31,12 +31,12 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article introuvable | Noxa Engineering",
+      title: "Article introuvable | Deayus Engineering",
     };
   }
 
   return {
-    title: `${article.metadata.title} | Noxa Engineering`,
+    title: `${article.metadata.title} | Deayus Engineering`,
     description: article.metadata.description,
   };
 }

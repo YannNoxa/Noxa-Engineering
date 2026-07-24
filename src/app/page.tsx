@@ -16,7 +16,7 @@ export default async function HomePage() {
         <Container>
           <div className="max-w-4xl">
             <p className="mb-5 text-sm font-medium uppercase tracking-[0.3em] text-cyan-300">
-              Noxa Engineering
+              Deayus Engineering
             </p>
 
             <h1 className="text-5xl font-semibold tracking-tight text-white md:text-7xl">

@@ -44,7 +44,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="mt-7 text-lg leading-8 text-zinc-400">
-            Noxa Engineering est une vitrine dédiée à la conception
+            Deayus Engineering est une vitrine dédiée à la conception
             d’applications web, backend et mobiles. Elle présente les systèmes
             développés, les choix d’architecture et les méthodes utilisées pour
             construire des logiciels robustes et maintenables.

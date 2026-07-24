@@ -33,7 +33,7 @@ export default async function ArticlesPage() {
 
           <p className="mt-6 text-lg leading-8 text-zinc-400">
             Retours d’expérience, décisions d’architecture et réflexions
-            techniques issues des projets Noxa.
+            techniques issues des projets Deayus.
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: "Noxa Engineering",
+  name: "Deayus Engineering",
 
-  title: "Noxa Engineering — Développeur Full-Stack",
+  title: "Deayus Engineering — Développeur Full-Stack",
 
   description:
     "Portfolio de développement web full-stack présentant des applications modernes conçues avec React, Next.js, Angular, Spring Boot et TypeScript.",
@@ -15,7 +15,7 @@ export const siteConfig = {
   },
 
   links: {
-    github: "https://github.com/YannNoxa",
+    github: "https://github.com/YannDeayus",
     linkedin: "https://www.linkedin.com/in/yann-massoro/",
   },
 
