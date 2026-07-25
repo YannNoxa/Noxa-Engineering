@@ -15,7 +15,7 @@ export function Header() {
         <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05050A]/80 backdrop-blur-xl">
             <Container className="flex h-16 items-center justify-between">
                 <Link href="/" className="font-semibold tracking-wide text-white">
-                    Deayus<span className="text-indigo-400">ENGINEERING</span>
+                    DEAYUS<span className="text-indigo-400">ENGINEERING</span>
                 </Link>
 
                 <nav className="hidden items-center gap-6 md:flex">
