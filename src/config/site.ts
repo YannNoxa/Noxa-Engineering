@@ -8,7 +8,7 @@ export const siteConfig = {
 
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "http://localhost:3000",
+    "https://deayus.fr",
 
   author: {
     name: "Yann",
