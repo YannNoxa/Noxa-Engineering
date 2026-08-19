@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-import { Container } from "@/components/shared/container";
+import { Container } from "@/components/layout/container";
+import { cn, focusRing } from "@/lib/utils";
+import { MobileNavigation } from "@/components/layout/mobile-navigation";
 
 const navItems = [
     { label: "Projects", href: "/projects"},
@@ -14,7 +16,7 @@ export function Header() {
     return (
         <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05050A]/80 backdrop-blur-xl">
             <Container className="flex h-16 items-center justify-between">
-                <Link href="/" className="font-semibold tracking-wide text-white">
+                <Link href="/" className={cn("font-semibold tracking-wide text-white", focusRing)}>
                     DEAYUS<span className="text-indigo-400">ENGINEERING</span>
                 </Link>
 
@@ -23,12 +25,16 @@ export function Header() {
                         <Link
                         key={item.href}
                         href={item.href}
-                        className="text-sm text-zinc-400 transition hover:text-white"
+                        className={cn(
+                            "text-sm text-zinc-400 transition hover:text-white", 
+                            focusRing
+                        )}
                         >
                             {item.label}
                         </Link>
                     ))}
                 </nav>
+                <MobileNavigation/>
             </Container>
         </header>
     );

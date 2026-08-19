@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { Container } from "@/components/shared/container";
+import { Container } from "@/components/layout/container";
 import { ProjectCard } from "@/components/shared/project-card";
-import { Section } from "@/components/shared/section";
+import { Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { getFeaturedProjects } from "@/lib/content/projects";
+import { Reveal } from "@/components/shared/reveal";
 
 export default async function HomePage() {
   const projects = await getFeaturedProjects();
@@ -59,14 +60,15 @@ export default async function HomePage() {
 
           <div className="grid gap-6 md:grid-cols-3">
             {projects.slice(0, 3).map(({ metadata }) => (
-              <ProjectCard
-                key={metadata.slug}
-                title={metadata.title}
-                category={metadata.category}
-                description={metadata.description}
-                href={`/projects/${metadata.slug}`}
-                technologies={metadata.stack}
-              />
+              <Reveal key={metadata.slug}>
+                <ProjectCard
+                  title={metadata.title}
+                  category={metadata.category}
+                  description={metadata.description}
+                  href={`/projects/${metadata.slug}`}
+                  technologies={metadata.stack}
+                />
+              </Reveal>
             ))}
           </div>
         </Container>

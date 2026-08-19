@@ -85,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className="dark">
+    <html lang="fr" className="dark" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-[#05050A] text-white antialiased">
         <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18),transparent_35%),radial-gradient(circle_at_80%_20%,rgba(34,211,238,0.12),transparent_30%)]"/>
         <Header/>

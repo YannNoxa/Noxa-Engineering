@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { Container } from "@/components/shared/container";
-import { ProjectCard } from "@/components/shared/project-card";
-import { Section } from "@/components/shared/section";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
 import { getAllProjects } from "@/lib/content/projects";
+import { ProjectFilters } from "@/components/projects/project-filters";
 
 
 export const metadata: Metadata = {
@@ -17,6 +17,14 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const projects = await getAllProjects();
+
+  const projectItems = projects.map(({ metadata }) => ({
+    slug: metadata.slug,
+    title: metadata.title,
+    description: metadata.description,
+    category: metadata.category,
+    stack: metadata.stack,
+  }));
 
   return (
     <Section className="pt-28">
@@ -36,17 +44,8 @@ export default async function ProjectsPage() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map(({ metadata }) => (
-            <ProjectCard
-              key={metadata.slug}
-              title={metadata.title}
-              category={metadata.category}
-              description={metadata.description}
-              href={`/projects/${metadata.slug}`}
-              technologies={metadata.stack}
-            />
-          ))}
+        <div className="mt-14">
+          <ProjectFilters projects={projectItems} />
         </div>
       </Container>
     </Section>

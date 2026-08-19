@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { Container } from "@/components/shared/container";
-import { Section } from "@/components/shared/section";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
 import { TechBadge } from "@/components/shared/tech-badge";
 
 

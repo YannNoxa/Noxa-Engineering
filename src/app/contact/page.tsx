@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Container } from "@/components/shared/container";
-import { Section } from "@/components/shared/section";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
 
 
 export const metadata: Metadata = {

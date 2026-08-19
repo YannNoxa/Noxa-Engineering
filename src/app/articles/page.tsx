@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { Container } from "@/components/shared/container";
-import { Section } from "@/components/shared/section";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/layout/section";
 import { getAllArticles } from "@/lib/content/articles";
+import { cn, focusRing } from "@/lib/utils";
 
 
 export const metadata: Metadata = {
@@ -42,7 +43,10 @@ export default async function ArticlesPage() {
             <Link
               key={metadata.slug}
               href={`/articles/${metadata.slug}`}
-              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-indigo-400/40 hover:bg-white/[0.06]"
+              className={cn(
+                "group rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-indigo-400/40 hover:bg-white/[0.06]",
+                focusRing
+              )}
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="text-sm text-cyan-300">
